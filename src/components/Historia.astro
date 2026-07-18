@@ -1,3 +1,7 @@
+---
+import { Picture } from "astro:assets";
+import fotoInsti from "../assets/FotoInsti.jpg";
+---
 
 <section id="Historia" class="historia-section">
   <div class="historia-inner">
@@ -22,10 +26,14 @@
         </p>
       </div>
       <div class="historia-img-wrap">
-        <img
-          src="/FotoInsti.jpg"
+        <Picture
+          src={fotoInsti}
+          formats={["avif", "webp"]}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 50vw, 100vw"
           alt="Equipo de fútbol Los Tercios"
           class="historia-img"
+          loading="lazy"
         />
       </div>
     </article>
@@ -118,6 +126,10 @@
 /* Image */
 .historia-img-wrap {
   overflow: hidden;
+}
+
+.historia-img-wrap :global(picture) {
+  display: contents;
 }
 
 .historia-img {

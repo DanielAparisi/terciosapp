@@ -1,3 +1,22 @@
+---
+import { Picture } from "astro:assets";
+import primeraPorDetras from "../assets/primeraPorDetras.jpg";
+import primeraPorDelante from "../assets/PrimeraPorDelante.jpg";
+import primeraYsegunda from "../assets/PrimeraYsegunda.jpg";
+import chaquetaPorDelante from "../assets/ChaquetaPorDelante.jpg";
+import chaquetaPorDetras from "../assets/ChaquetaPorDetras.jpg";
+import bandera from "../assets/Bandera.jpg";
+
+const KITS = [
+  { tag: "01", name: "Primera · Por detrás", alt: "Primera equipación por detrás", img: primeraPorDetras },
+  { tag: "02", name: "Primera · Por delante", alt: "Primera equipación por delante", img: primeraPorDelante },
+  { tag: "03", name: "Primera y Segunda", alt: "Primera y segunda equipación", img: primeraYsegunda },
+  { tag: "04", name: "Chaqueta · Por delante", alt: "Chaqueta por delante", img: chaquetaPorDelante },
+  { tag: "05", name: "Chaqueta · Por detrás", alt: "Chaqueta por detrás", img: chaquetaPorDetras },
+  { tag: "06", name: "Bandera", alt: "Bandera", img: bandera },
+];
+---
+
 <section id="Equipaciones" class="equip-section">
   <div class="equip-inner">
     <div class="section-hd">
@@ -6,60 +25,28 @@
     </div>
 
     <div class="kits-grid">
-      <div class="kit-item">
-        <div class="kit-img-wrap">
-          <img src="/primeraPorDetras.jpg" alt="Primera equipación por detrás" />
-        </div>
-        <div class="kit-label">
-          <span class="kit-tag">01</span>
-          <span class="kit-name">Primera · Por detrás</span>
-        </div>
-      </div>
-      <div class="kit-item">
-        <div class="kit-img-wrap">
-          <img src="/PrimeraPorDelante.jpg" alt="Primera equipación por delante" />
-        </div>
-        <div class="kit-label">
-          <span class="kit-tag">02</span>
-          <span class="kit-name">Primera · Por delante</span>
-        </div>
-      </div>
-      <div class="kit-item">
-        <div class="kit-img-wrap">
-          <img src="/PrimeraYsegunda.jpg" alt="Primera y segunda equipación" />
-        </div>
-        <div class="kit-label">
-          <span class="kit-tag">03</span>
-          <span class="kit-name">Primera y Segunda</span>
-        </div>
-      </div>
-      <div class="kit-item">
-        <div class="kit-img-wrap">
-          <img src="/ChaquetaPorDelante.jpg" alt="Chaqueta por delante" />
-        </div>
-        <div class="kit-label">
-          <span class="kit-tag">04</span>
-          <span class="kit-name">Chaqueta · Por delante</span>
-        </div>
-      </div>
-      <div class="kit-item">
-        <div class="kit-img-wrap">
-          <img src="/ChaquetaPorDetras.jpg" alt="Chaqueta por detrás" />
-        </div>
-        <div class="kit-label">
-          <span class="kit-tag">05</span>
-          <span class="kit-name">Chaqueta · Por detrás</span>
-        </div>
-      </div>
-      <div class="kit-item">
-        <div class="kit-img-wrap">
-          <img src="/Bandera.jpg" alt="Bandera" />
-        </div>
-        <div class="kit-label">
-          <span class="kit-tag">06</span>
-          <span class="kit-name">Bandera</span>
-        </div>
-      </div>
+      {
+        KITS.map((kit) => (
+          <div class="kit-item">
+            <div class="kit-img-wrap">
+              <Picture
+                src={kit.img}
+                formats={["avif", "webp"]}
+                widths={[320, 480, 640]}
+                quality={55}
+                sizes="(min-width: 768px) 33vw, 50vw"
+                alt={kit.alt}
+                loading="lazy"
+                class="kit-img"
+              />
+            </div>
+            <div class="kit-label">
+              <span class="kit-tag">{kit.tag}</span>
+              <span class="kit-name">{kit.name}</span>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -146,6 +133,10 @@
 .kit-img-wrap {
   overflow: hidden;
   aspect-ratio: 3/4;
+}
+
+.kit-img-wrap :global(picture) {
+  display: contents;
 }
 
 .kit-img-wrap img {

@@ -1,5 +1,7 @@
 ---
-
+import { Picture } from "astro:assets";
+import laneFit from "../assets/LaneFit.jpg";
+import zentral from "../assets/Zentral.jpeg";
 ---
 
 <section id="Patrocinadores" class="sponsors-section">
@@ -16,12 +18,28 @@
         <span class="sponsor-kind">Patrocinador oficial</span>
       </div>
       <div class="sponsor-item">
-        <img src="/LaneFit.jpg" alt="LaneFit" class="img-color" />
+        <Picture
+          src={laneFit}
+          formats={["avif", "webp"]}
+          widths={[160, 320]}
+          sizes="160px"
+          alt="LaneFit"
+          class="img-color"
+          loading="lazy"
+        />
         <span class="sponsor-name">LaneFit</span>
         <span class="sponsor-kind">Patrocinador</span>
       </div>
       <div class="sponsor-item">
-        <img src="/Zentral.jpeg" alt="Zentral" class="img-color" />
+        <Picture
+          src={zentral}
+          formats={["avif", "webp"]}
+          widths={[160, 320]}
+          sizes="160px"
+          alt="Zentral"
+          class="img-color"
+          loading="lazy"
+        />
         <span class="sponsor-name">Zentral</span>
         <span class="sponsor-kind">Patrocinador</span>
       </div>
@@ -120,6 +138,10 @@
 .sponsor-item:hover {
   background: var(--ink);
   border-color: var(--ink);
+}
+
+.sponsor-item :global(picture) {
+  display: contents;
 }
 
 .sponsor-item img {

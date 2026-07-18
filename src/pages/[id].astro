@@ -2,6 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import { JUGADORES, STATS } from "../const/player.ts";
 import Groq from "groq-sdk";
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+const playerImages = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/players/*.png",
+  { eager: true },
+);
 
 const MODELS = ["llama-3.3-70b-versatile", "gemma2-9b-it", "mixtral-8x7b-32768"];
 
@@ -48,6 +55,9 @@ export async function getStaticPaths() {
 }
 
 const { player, bio, stats } = Astro.props;
+const playerImage = player
+  ? playerImages[`../assets/players/${player.id}.png`]?.default
+  : undefined;
 ---
 
 <Layout
@@ -60,11 +70,18 @@ const { player, bio, stats } = Astro.props;
         <div class="player-page-inner">
           <div class="player-photo-col">
             <div class="player-photo-wrap">
-              <img
-                src={`/${player.id}.png`}
-                alt={player.name}
-                class="player-photo"
-              />
+              {playerImage && (
+                <Picture
+                  src={playerImage}
+                  formats={["avif", "webp"]}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={player.name}
+                  class="player-photo"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              )}
             </div>
           </div>
 
@@ -216,6 +233,10 @@ const { player, bio, stats } = Astro.props;
     width: 100%;
     aspect-ratio: 3/4;
     overflow: hidden;
+  }
+
+  .player-photo-wrap :global(picture) {
+    display: contents;
   }
 
   @media (min-width: 768px) {

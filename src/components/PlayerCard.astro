@@ -1,14 +1,28 @@
 ---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 const {name, id, role} = Astro.props
+
+const playerImages = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/players/*.png",
+  { eager: true }
+);
+const playerImage = playerImages[`../assets/players/${id}.png`]?.default;
 ---
 <a href={`/${id}`} class="player-card">
   <div class="player-card-img">
-    <img
-      src={`/${id}.png`}
-      alt={name}
-      decoding="async"
-      loading="lazy"
-    />
+    {playerImage && (
+      <Picture
+        src={playerImage}
+        formats={["avif", "webp"]}
+        widths={[240, 400, 640]}
+        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+        alt={name}
+        loading="lazy"
+        class="player-img"
+      />
+    )}
     <div class="player-card-overlay">
       <span class="overlay-role">{role}</span>
       <span class="overlay-name">{name}</span>
@@ -42,6 +56,10 @@ const {name, id, role} = Astro.props
   aspect-ratio: 3/4;
   position: relative;
   background: var(--bg-2);
+}
+
+.player-card-img :global(picture) {
+  display: contents;
 }
 
 .player-card-img img {
